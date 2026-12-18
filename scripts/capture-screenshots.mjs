@@ -36,7 +36,8 @@ try {
 
   await page.locator('.module-card').first().getByRole('button', { name: 'تحرير' }).click();
   await page.waitForSelector('.editor-screen');
-  await capture(page, '06-module-editor.png');
+  await page.screenshot({ path: path.join(outputDir, '06-module-editor.png') });
+  console.log('captured 06-module-editor.png');
 
   await page.getByRole('button', { name: 'إلغاء' }).click();
   await page.getByRole('button', { name: 'عودة للعب' }).click();
