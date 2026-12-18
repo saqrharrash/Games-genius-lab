@@ -5,6 +5,7 @@ import type { CurriculumModule } from '../data/curriculum';
 interface SetupScreenProps {
   modules: CurriculumModule[];
   onStart: (module: CurriculumModule, difficulty: Difficulty, mode: GameMode) => void;
+  onOpenDashboard: () => void;
 }
 
 const difficultyLabels: Record<Difficulty, string> = {
@@ -19,7 +20,7 @@ const modeLabels: Record<GameMode, string> = {
   'split-screen': 'تحدي ثنائي — قريباً'
 };
 
-export default function SetupScreen({ modules, onStart }: SetupScreenProps) {
+export default function SetupScreen({ modules, onStart, onOpenDashboard }: SetupScreenProps) {
   const [moduleId, setModuleId] = useState(modules[0]?.id ?? '');
   const [difficulty, setDifficulty] = useState<Difficulty>('foundation');
   const [mode, setMode] = useState<GameMode>('solo');
@@ -80,6 +81,9 @@ export default function SetupScreen({ modules, onStart }: SetupScreenProps) {
 
         <button type="button" className="primary-action" onClick={() => selectedModule && onStart(selectedModule, difficulty, mode)}>
           بدء الجولة التعليمية
+        </button>
+        <button type="button" className="secondary-action dashboard-link" onClick={onOpenDashboard}>
+          فتح لوحة تحكم المعلم
         </button>
       </section>
     </main>

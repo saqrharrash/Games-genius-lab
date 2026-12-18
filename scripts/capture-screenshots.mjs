@@ -30,6 +30,18 @@ try {
   await page.goto(baseUrl, { waitUntil: 'networkidle' });
   await capture(page, '01-setup-screen.png');
 
+  await page.getByRole('button', { name: 'فتح لوحة تحكم المعلم' }).click();
+  await page.waitForSelector('.dashboard-screen');
+  await capture(page, '00-teacher-dashboard.png');
+
+  await page.locator('.module-card').first().getByRole('button', { name: 'تحرير' }).click();
+  await page.waitForSelector('.editor-screen');
+  await capture(page, '06-module-editor.png');
+
+  await page.getByRole('button', { name: 'إلغاء' }).click();
+  await page.getByRole('button', { name: 'عودة للعب' }).click();
+  await page.waitForSelector('.setup-screen');
+
   await page.getByRole('button', { name: 'بدء الجولة التعليمية' }).click();
   await page.waitForSelector('.item-card');
   await page.waitForTimeout(900);
