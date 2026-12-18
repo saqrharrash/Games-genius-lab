@@ -1,0 +1,23 @@
+{
+  "name": "genius-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline-first educational classification game for smart classrooms",
+  "workspaces": [
+    "packages/game-engine",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @genius-lab/web",
+    "build": "npm run build -w @genius-lab/web",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p packages/game-engine/tsconfig.json && tsc --noEmit -p apps/web/tsconfig.json",
+    "screenshots": "node scripts/capture-screenshots.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "playwright-core": "1.65.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
